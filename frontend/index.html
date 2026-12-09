@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PosterForge — Design posters live</title>
+  <meta name="description" content="PosterForge is a live poster design studio in the browser: templates, layers, gradients, real-time collaboration and PNG/PDF export.">
+  <meta name="theme-color" content="#0c0b14">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts used by the editor. If they fail to load, system fonts are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="PosterForge home">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>Poster<b>Forge</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/gallery">Gallery</a>
+      <a href="#/posters">My posters</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="mode-badge" class="mode-badge"></span>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme"></button>
+      <div id="auth-area" class="auth-area"></div>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="footer">
+    <p>Built by <a href="https://github.com/LikhithKodali9" target="_blank" rel="noopener">Your Name</a> ·
+      <a href="https://github.com/LikhithKodali9/PosterForge" target="_blank" rel="noopener">Source on GitHub</a> ·
+      HTML, CSS, JS · Python · Java · AWS</p>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- The editor layout. editor.js clones this template. -->
+  <template id="tpl-editor">
+    <div class="editor">
+      <header class="editor-top">
+        <div class="et-left">
+          <a class="icon-btn" href="#/posters" title="Back to my posters" aria-label="Back"><i data-icon="arrowLeft"></i></a>
+          <input class="title-input" aria-label="Poster title" maxlength="80">
+          <span class="save-status" data-state="saved"></span>
+        </div>
+        <div class="et-center">
+          <button class="icon-btn" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button>
+          <button class="icon-btn" data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><i data-icon="redo"></i></button>
+          <span class="sep"></span>
+          <button class="icon-btn" data-action="zoom-out" title="Zoom out" aria-label="Zoom out"><i data-icon="zoomOut"></i></button>
+          <span class="zoom-label">100%</span>
+          <button class="icon-btn" data-action="zoom-in" title="Zoom in" aria-label="Zoom in"><i data-icon="zoomIn"></i></button>
+          <button class="icon-btn" data-action="zoom-fit" title="Fit to screen (Ctrl+0)" aria-label="Fit"><i data-icon="fit"></i></button>
+          <span class="sep"></span>
+          <button class="icon-btn" data-action="shortcuts" title="Keyboard shortcuts (?)" aria-label="Shortcuts"><i data-icon="keyboard"></i></button>
+        </div>
+        <div class="et-right">
+          <span class="live-pill" data-state="connecting" title="Live collaboration"><span class="dot"></span><span class="live-text">Connecting</span></span>
+          <span class="peers"></span>
+          <span class="mode-badge small" data-mode-badge></span>
+          <button class="btn btn-ghost sm" data-action="save" title="Save (Ctrl+S)"><i data-icon="save" data-size="16"></i><span class="hide-sm">Save</span></button>
+          <button class="btn btn-ghost sm" data-action="share"><i data-icon="share" data-size="16"></i><span class="hide-sm">Share</span></button>
+          <div class="dropdown">
+            <button class="btn btn-primary sm" data-action="export"><i data-icon="download" data-size="16"></i> Export</button>
+            <div class="export-menu" role="menu">
+              <button data-export="png">PNG <em>standard</em></button>
+              <button data-export="png2">PNG <em>high-res 2×</em></button>
+              <button data-export="jpg">JPG <em>smaller file</em></button>
+              <button data-export="pdf">PDF <em>print ready</em></button>
+              <button data-export="server">PNG <em>rendered by Java service</em></button>
+              <button data-export="json">JSON <em>poster source</em></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="editor-body">
+        <nav class="rail" aria-label="Editor tools">
+          <button class="rail-tab" data-tab="templates"><i data-icon="template"></i><span>Templates</span></button>
+          <button class="rail-tab" data-tab="elements"><i data-icon="star"></i><span>Elements</span></button>
+          <button class="rail-tab" data-tab="text"><i data-icon="text"></i><span>Text</span></button>
+          <button class="rail-tab" data-tab="uploads"><i data-icon="image"></i><span>Images</span></button>
+          <button class="rail-tab" data-tab="layers"><i data-icon="layers"></i><span>Layers</span></button>
+        </nav>
+        <aside class="panel-left"><div class="panel-left-body"></div></aside>
+
+        <div class="stage" aria-label="Poster canvas">
+          <div class="stage-inner">
+            <canvas class="poster-canvas"></canvas>
+            <canvas class="overlay-canvas"></canvas>
+          </div>
+          <div class="drop-hint">Drop image to add it</div>
+        </div>
+
+        <aside class="panel-right" aria-label="Properties"></aside>
+      </div>
+    </div>
+  </template>
+
+  <!-- Scripts: plain files, no build step. Order matters (later files use earlier ones). -->
+  <script src="js/config.js"></script>
+  <script src="js/core/model.js"></script>
+  <script src="js/core/history.js"></script>
+  <script src="js/core/geometry.js"></script>
+  <script src="js/core/render.js"></script>
+  <script src="js/core/pdf.js"></script>
+  <script src="js/core/palette.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ui/ui.js"></script>
+  <script src="js/api/index.js"></script>
+  <script src="js/api/local.js"></script>
+  <script src="js/api/http.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

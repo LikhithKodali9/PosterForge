@@ -1,0 +1,80 @@
+/*
+ * tokens.css - The design system.
+ *
+ * Every colour, radius, shadow and spacing value comes from a variable here.
+ * Dark and light themes just swap the variables; components never hard-code
+ * colours. Change --accent and the whole app re-themes.
+ */
+:root {
+  /* Brand */
+  --accent: #7c5cff;
+  --accent-2: #ff5c8a;
+  --accent-3: #5ce1ff;
+  --accent-grad: linear-gradient(135deg, #7c5cff 0%, #c25cff 50%, #ff5c8a 100%);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --success: #2fd182;
+  --danger: #ff4d6a;
+  --warning: #ffc85c;
+
+  /* Type */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem; --fs-2xl: 2.25rem; --fs-hero: clamp(2.5rem, 5vw, 4.1rem);
+
+  /* Spacing scale (4px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+
+  /* Shape */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: 120ms; --t-med: 220ms; --t-slow: 420ms;
+
+  --topbar-h: 64px;
+}
+
+/* ---------- Dark theme (default) ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c0b14;
+  --bg-elev: #12111d;
+  --surface: #171625;
+  --surface-2: #1f1d31;
+  --surface-3: #2a2842;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f1ff;
+  --text-2: #b3aecb;
+  --text-3: #7d7898;
+  --stage: #08070e;
+  --stage-dots: rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+  --glass: rgba(18, 17, 29, 0.72);
+}
+
+/* ---------- Light theme ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f5fb;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1effa;
+  --surface-3: #e5e1f5;
+  --border: rgba(20, 16, 50, 0.09);
+  --border-strong: rgba(20, 16, 50, 0.18);
+  --text: #16142a;
+  --text-2: #55516e;
+  --text-3: #8b87a3;
+  --stage: #e9e7f2;
+  --stage-dots: rgba(20, 16, 50, 0.08);
+  --shadow-sm: 0 1px 2px rgba(30, 20, 80, .08);
+  --shadow-md: 0 8px 24px rgba(30, 20, 80, .1);
+  --shadow-lg: 0 24px 60px rgba(30, 20, 80, .16);
+  --glass: rgba(255, 255, 255, 0.75);
+}

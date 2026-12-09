@@ -1,0 +1,7 @@
+# Runtime dependencies for the PosterForge API (Python 3.11+)
+fastapi==0.166.0
+uvicorn[standard]==0.54.0
+pyjwt==2.15.0
+httpx==0.29.0
+boto3==1.44.21
+mangum==0.22.0

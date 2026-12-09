@@ -1,0 +1,40 @@
+# Run the whole stack locally:   docker compose up --build
+#   Frontend  http://localhost:5173
+#   API       http://localhost:8000/docs
+#   Renderer  http://localhost:8080/health
+services:
+  renderer:
+    build: ./renderer
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080"]
+      interval: 10s
+      retries: 5
+
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      STORAGE_BACKEND: local
+      DATA_DIR: /data
+      RENDERER_MODE: http
+      RENDERER_URL: http://renderer:8080
+      PUBLIC_BASE_URL: http://localhost:8000
+      CORS_ORIGINS: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please-32+chars}
+    volumes:
+      - pfdata:/data
+    depends_on:
+      - renderer
+
+  web:
+    image: nginx:1.27-alpine
+    ports: ["5173:80"]
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/config.docker.js:/usr/share/nginx/html/js/config.js:ro
+    depends_on:
+      - api
+
+volumes:
+  pfdata:

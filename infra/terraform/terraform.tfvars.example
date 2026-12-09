@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars and change if you like.
+project = "posterforge"
+region  = "us-east-1"
