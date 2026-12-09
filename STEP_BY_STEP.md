@@ -139,7 +139,7 @@ Then read `docs/ARCHITECTURE.md`.
 5. `backend/app/services.py`: add it to `LAYER_TYPES`.
 6. Add a test in `frontend/tests/core.test.js` and `PosterRendererTest.java`.
 
-**Add your details.** Replace `Your Name` and `YOUR-LINKEDIN` in `README.md`, `LICENSE` and the footer in `frontend/index.html`.
+**Add your LinkedIn.** Replace `YOUR-LINKEDIN` in the Author section of `README.md` with your LinkedIn profile name.
 
 ---
 

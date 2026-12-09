@@ -34,6 +34,7 @@
 | 🌍 **Gallery** | Publish posters, search, filter by tag, sort by popular/newest, like, and **remix** someone else's design. |
 | 🔐 **Accounts** | Sign up / log in with JWT auth and PBKDF2 password hashing. |
 | 🌓 **Polished UI/UX** | Design tokens, dark & light themes, responsive down to phones, skeleton loaders, empty & error states, toasts, keyboard shortcuts, reduced-motion support. |
+| 📲 **Installable app (PWA)** | Install it on your phone or laptop from the browser ("Install app" button). It opens in its own window, has a home-screen icon and works offline (service worker). |
 | 📴 **Works with no server** | "Demo mode" stores everything in `localStorage`, so the same frontend runs on GitHub Pages. |
 
 ## 📸 Screenshots
@@ -152,6 +153,13 @@ PosterForge/
 └── docker-compose.yml
 ```
 
+## 📲 Install as an app
+Open the live site, then:
+- **Chrome / Edge (Windows, Mac, Android):** click **Install app** in the top bar, or the install icon in the address bar.
+- **iPhone / iPad (Safari):** tap **Share → Add to Home Screen**.
+
+How it works: `frontend/manifest.json` describes the app (name, icons, colours), `frontend/sw.js` caches the files so it works offline, and `frontend/js/pwa.js` shows the install button. Change `CACHE_NAME` in `sw.js` whenever you update the site.
+
 ## ⌨️ Keyboard shortcuts
 `Ctrl+Z` undo · `Ctrl+Shift+Z` redo · `Ctrl+S` save · `Ctrl+D` duplicate · `Ctrl+C / Ctrl+V` copy/paste layer · `Del` delete · arrows nudge (`Shift` = 10px) · `Enter` edit text · `[` `]` reorder · `T / R / O` add text/rect/circle · hold `Shift` keep ratio / snap rotation · hold `Alt` disable snapping · `?` all shortcuts.
 
@@ -159,6 +167,6 @@ PosterForge/
 See [docs/INTERVIEW.md](docs/INTERVIEW.md) for design decisions, trade-offs and talking points.
 
 ## 👤 Author
-**Your Name** · [GitHub](https://github.com/LikhithKodali9) · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
+**Likhith Kodali** · [GitHub](https://github.com/LikhithKodali9) · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
 
 Fonts bundled with the renderer are under the SIL Open Font License (see `renderer/src/main/resources/fonts/README.md`). Project code is MIT licensed.
