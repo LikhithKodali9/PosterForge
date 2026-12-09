@@ -167,6 +167,6 @@ How it works: `frontend/manifest.json` describes the app (name, icons, colours),
 See [docs/INTERVIEW.md](docs/INTERVIEW.md) for design decisions, trade-offs and talking points.
 
 ## 👤 Author
-**Likhith Kodali** · [GitHub](https://github.com/LikhithKodali9) · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
+**Likhith Kodali** · [GitHub](https://github.com/LikhithKodali9) · [LinkedIn](https://www.linkedin.com/in/kodali-venkata-likhith/)
 
 Fonts bundled with the renderer are under the SIL Open Font License (see `renderer/src/main/resources/fonts/README.md`). Project code is MIT licensed.
