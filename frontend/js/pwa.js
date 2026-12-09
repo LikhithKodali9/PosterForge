@@ -4,7 +4,8 @@
  * 1. Registers the service worker (sw.js) so the app works offline.
  * 2. Shows an "Install app" button when the browser allows installing
  *    (Chrome, Edge, Android). On iPhone/iPad, Safari has no install prompt,
- *    so the button explains "Share → Add to Home Screen" instead.
+ *    so the button explains "Share → Add to Home Screen" instead
+ *    (and "File → Add to Dock" in Safari on a Mac).
  */
 (function (root) {
   'use strict';
@@ -14,6 +15,10 @@
   const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  // Safari on a Mac has no install prompt either, but "File > Add to Dock" works (macOS 14+).
+  const isMacSafari = () => !isIOS() && /Macintosh/.test(navigator.userAgent) &&
+    /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(navigator.userAgent);
 
   function button() { return document.getElementById('install-btn'); }
 
@@ -33,7 +38,10 @@
     PF.ui.modal({
       title: 'Install PosterForge',
       render(body) {
-        body.innerHTML = isIOS()
+        body.innerHTML = isMacSafari()
+          ? `<p>In Safari on a Mac:</p><ol class="install-steps"><li>Open the <strong>File</strong> menu (top of the screen).</li>
+             <li>Choose <strong>Add to Dock…</strong></li><li>Click <strong>Add</strong>. PosterForge now opens from your Dock like any app.</li></ol>`
+          : isIOS()
           ? `<p>On iPhone or iPad:</p><ol class="install-steps"><li>Tap the <strong>Share</strong> button in Safari.</li>
              <li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>`
           : `<p>In Chrome or Edge, click the <strong>install icon</strong> at the right end of the address bar,
@@ -46,7 +54,7 @@
     const b = button();
     if (b) b.addEventListener('click', onClick);
     if (isStandalone()) return;
-    if (isIOS()) show();
+    if (isIOS() || isMacSafari()) show();
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault(); // we show our own button instead of the mini-infobar
