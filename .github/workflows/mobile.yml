@@ -1,0 +1,60 @@
+# Builds the Android app on every push that touches the app or the website.
+# Download the results from the run page -> "Artifacts":
+#   posterforge-debug-apk   -> install on any Android phone to try it
+#   posterforge-play-bundle -> the .aab file you upload to Google Play
+# The Play bundle is signed only when the 4 ANDROID_* secrets are set
+# (see docs/APP_STORES.md).
+name: Mobile app
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", "mobile/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+
+      - name: Install and copy the website into the app
+        run: npm install --no-audit --no-fund && npm run sync
+
+      - name: Decode signing key (only if secrets exist)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK and Play bundle
+        working-directory: mobile/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: posterforge-debug-apk
+          path: mobile/android/app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: posterforge-play-bundle
+          path: mobile/android/app/build/outputs/bundle/release/*.aab

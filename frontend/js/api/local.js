@@ -70,7 +70,10 @@
 
   async function sendWelcomeEmail(user) {
     const c = window.PF_CONFIG.emailjs;
-    const siteUrl = location.href.split('#')[0].split('?')[0];
+    // In the store app (Capacitor) the page lives at https://localhost or
+    // capacitor://localhost, which would be a broken link in an email.
+    const here = location.href.split('#')[0].split('?')[0];
+    const siteUrl = root.Capacitor && window.PF_CONFIG.siteUrl ? window.PF_CONFIG.siteUrl : here;
     try {
       const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',

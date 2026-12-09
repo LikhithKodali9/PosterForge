@@ -1,0 +1,24 @@
+{
+  "name": "posterforge-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PosterForge as a native Android and iOS app (Capacitor wraps the web frontend).",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.mjs",
+    "sync": "npm run copy-web && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "icons": "capacitor-assets generate --iconBackgroundColor '#0c0b14' --splashBackgroundColor '#0c0b14'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

@@ -36,6 +36,7 @@
 | 📬 **Welcome emails** | New users get a styled welcome email: Amazon SES on AWS, any SMTP server (Mailpit inbox in Docker), or EmailJS on the static demo. Sent as a background task so sign-up stays fast. See [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md). |
 | 🌓 **Polished UI/UX** | Design tokens, dark & light themes, responsive down to phones, skeleton loaders, empty & error states, toasts, keyboard shortcuts, reduced-motion support. |
 | 📲 **Installable app (PWA)** | Install it on your phone or laptop from the browser ("Install app" button). It opens in its own window, has a home-screen icon and works offline (service worker). |
+| 📱 **Android & iPhone apps** | The same site wrapped with Capacitor (`mobile/`). GitHub Actions builds the Android APK and Play Store bundle on every push; exports open the phone's share sheet. See [docs/APP_STORES.md](docs/APP_STORES.md). |
 | 📴 **Works with no server** | "Demo mode" stores everything in `localStorage`, so the same frontend runs on GitHub Pages. |
 
 ## 📸 Screenshots
@@ -150,6 +151,7 @@ PosterForge/
 ├── backend/             FastAPI app, repositories (SQLite / DynamoDB), WebSockets, pytest
 ├── renderer/            Java 17+ renderer: Java2D drawing, k-means palette, HTTP + Lambda
 ├── infra/               Terraform for AWS + deploy.sh
+├── mobile/             Capacitor: Android + iOS apps for Google Play and the App Store
 ├── docs/                architecture, AWS guide, interview notes, screenshots
 └── docker-compose.yml
 ```
@@ -160,6 +162,9 @@ Open the live site, then:
 - **iPhone / iPad (Safari):** tap **Share → Add to Home Screen**.
 
 How it works: `frontend/manifest.json` describes the app (name, icons, colours), `frontend/sw.js` caches the files so it works offline, and `frontend/js/pwa.js` shows the install button. Change `CACHE_NAME` in `sw.js` whenever you update the site.
+
+## 📱 Google Play & App Store
+`mobile/` turns the website into real Android and iOS apps with Capacitor. Every push builds an installable APK in **Actions → Mobile app → Artifacts**. The steps to publish (fees, signing key, store listings) are in [docs/APP_STORES.md](docs/APP_STORES.md).
 
 ## 📬 Welcome emails
 The live demo can't send email on its own (GitHub Pages has no server). Add a free EmailJS account and paste 3 IDs into `frontend/js/config.js`, and every new sign-up gets a welcome email. With Docker, open http://localhost:8025 to see the emails in Mailpit. On AWS, set `sender_email` and Amazon SES sends them. Full steps: [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md).

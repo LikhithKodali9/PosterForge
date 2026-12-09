@@ -52,6 +52,12 @@
 
   function init() {
     const b = button();
+    // Inside the App Store / Play Store app (Capacitor) it is already installed:
+    // no install button and no service worker (the app ships its files itself).
+    if (root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform()) {
+      document.documentElement.classList.add('native-app');
+      return;
+    }
     if (b) b.addEventListener('click', onClick);
     if (isStandalone()) return;
     if (isIOS() || isMacSafari()) show();

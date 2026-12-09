@@ -15,6 +15,10 @@
 window.PF_CONFIG = {
   apiBase: '',
 
+  // The public website. Used for links in emails, because inside the
+  // App Store / Play Store app the page address is not a real website.
+  siteUrl: 'https://likhithkodali9.github.io/PosterForge/frontend/',
+
   // Welcome email in DEMO mode (GitHub Pages has no server to send mail).
   // Uses EmailJS (free plan: 200 emails/month). Fill in the 3 values from
   // your EmailJS dashboard - see docs/EMAIL_SETUP.md. Leave empty to turn off.

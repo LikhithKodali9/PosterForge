@@ -155,10 +155,43 @@
 
   /** Download a Blob as a file. */
   function downloadBlob(blob, filename) {
+    if (isNativeApp()) return nativeSave(blob, filename);
     const url = URL.createObjectURL(blob);
     const a = Object.assign(document.createElement('a'), { href: url, download: filename });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---------- inside the App Store / Play Store app ----------
+  // Phone web views ignore <a download>, so the app saves the file to its
+  // cache folder and opens the share sheet (Save Image, Files, WhatsApp...).
+  function isNativeApp() {
+    const C = root.Capacitor;
+    return !!(C && C.isNativePlatform && C.isNativePlatform());
+  }
+
+  function nativePlugin(name) {
+    const C = root.Capacitor;
+    return (C.Plugins && C.Plugins[name]) || C.registerPlugin(name);
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1]);
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  async function nativeSave(blob, filename) {
+    try {
+      const data = await blobToBase64(blob);
+      const saved = await nativePlugin('Filesystem').writeFile({ path: filename, data, directory: 'CACHE' });
+      await nativePlugin('Share').share({ title: filename, files: [saved.uri] });
+    } catch (err) {
+      if (!/cancel/i.test(err && err.message)) toast('Could not save the file: ' + (err.message || err), 'error');
+    }
   }
 
   const slug = (s) => String(s || 'poster').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'poster';
@@ -186,5 +219,5 @@
     });
   }
 
-  PF.ui = { icon, hydrateIcons, esc, $, $$, debounce, timeAgo, toast, modal, confirmDialog, downloadBlob, slug, fileToDataUrl };
+  PF.ui = { icon, hydrateIcons, esc, $, $$, debounce, timeAgo, toast, modal, confirmDialog, downloadBlob, isNativeApp, slug, fileToDataUrl };
 })(typeof self !== 'undefined' ? self : this);

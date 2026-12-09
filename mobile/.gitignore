@@ -1,0 +1,3 @@
+node_modules/
+# www/ is a copy of ../frontend made by `npm run copy-web`
+www/
