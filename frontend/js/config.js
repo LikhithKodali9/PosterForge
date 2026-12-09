@@ -20,9 +20,9 @@ window.PF_CONFIG = {
   // your EmailJS dashboard - see docs/EMAIL_SETUP.md. Leave empty to turn off.
   // (In server mode the Python backend sends the email instead.)
   emailjs: {
-    publicKey: '',   // Account -> General -> Public Key
-    serviceId: '',   // Email Services -> your service -> Service ID
-    templateId: '',  // Email Templates -> your template -> Template ID
+    publicKey: 'qNDoYLcDDuYkMBcf1', // Account -> General -> Public Key
+    serviceId: 'service_gjgho2q', // Email Services -> your service -> Service ID
+    templateId: 'template_i2lvmdk', // Email Templates -> your template -> Template ID
   },
 };
 
