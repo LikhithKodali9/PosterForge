@@ -41,6 +41,17 @@ class Settings:
     renderer_function: str = field(default_factory=lambda: _env("RENDERER_FUNCTION", "posterforge-renderer"))
     renderer_timeout: float = field(default_factory=lambda: float(_env("RENDERER_TIMEOUT", "15")))
 
+    # Email (welcome email on sign-up)
+    # "console" = print to the log (default), "smtp" = any mail server, "ses" = Amazon SES, "off"
+    email_mode: str = field(default_factory=lambda: _env("EMAIL_MODE", "console"))
+    email_from: str = field(default_factory=lambda: _env("EMAIL_FROM", "PosterForge <no-reply@posterforge.local>"))
+    smtp_host: str = field(default_factory=lambda: _env("SMTP_HOST", "localhost"))
+    smtp_port: int = field(default_factory=lambda: int(_env("SMTP_PORT", "1025")))
+    smtp_user: str = field(default_factory=lambda: _env("SMTP_USER", ""))
+    smtp_password: str = field(default_factory=lambda: _env("SMTP_PASSWORD", ""))
+    smtp_tls: bool = field(default_factory=lambda: _env("SMTP_TLS", "false").lower() == "true")
+    site_url: str = field(default_factory=lambda: _env("SITE_URL", "https://likhithkodali9.github.io/PosterForge/"))
+
     # Limits
     max_doc_bytes: int = 4_000_000
 

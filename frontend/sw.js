@@ -11,7 +11,7 @@
  * IMPORTANT: change CACHE_NAME whenever you change app files, so users get
  * the new version.
  */
-const CACHE_NAME = 'posterforge-v2';
+const CACHE_NAME = 'posterforge-v3';
 const APP_FILES = [
   './', './index.html', './manifest.json',
   './css/tokens.css', './css/base.css', './css/pages.css', './css/editor.css',

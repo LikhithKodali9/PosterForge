@@ -105,8 +105,14 @@ docker compose up --build
 | http://localhost:5173 | frontend (nginx) already pointing at the API |
 | http://localhost:8000/docs | API docs |
 | http://localhost:8080/health | renderer |
+| http://localhost:8025 | Mailpit inbox: sign up and the welcome email shows up here |
 
 Stop with `Ctrl+C`; `docker compose down -v` also deletes the saved data.
+
+---
+
+### Welcome emails on the live site
+Follow [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md) part 1 (EmailJS, free, about 5 minutes) and paste the 3 IDs into `frontend/js/config.js`.
 
 ---
 

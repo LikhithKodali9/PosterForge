@@ -60,6 +60,32 @@
     return Object.assign({}, p, { likedByMe: !!(user && likes[user.id + ':' + p.id]) });
   }
 
+  // ---------- welcome email (demo mode) ----------
+  // A static site can't send email itself, so we call EmailJS's REST API from
+  // the browser. Only the PUBLIC key is used here, which is safe to publish.
+  function emailConfigured() {
+    const c = (window.PF_CONFIG || {}).emailjs || {};
+    return !!(c.publicKey && c.serviceId && c.templateId);
+  }
+
+  async function sendWelcomeEmail(user) {
+    const c = window.PF_CONFIG.emailjs;
+    const siteUrl = location.href.split('#')[0].split('?')[0];
+    try {
+      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: c.serviceId, template_id: c.templateId, user_id: c.publicKey,
+          template_params: { to_email: user.email, to_name: user.name.split(' ')[0], site_url: siteUrl },
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+    } catch (err) {
+      console.warn('Welcome email could not be sent:', err.message);
+    }
+  }
+
   const local = {
     mode: 'local',
 
@@ -77,7 +103,9 @@
       users.push(user);
       write(KEYS.users, users);
       write(KEYS.session, { userId: user.id });
-      return { user: publicUser(user), token: 'local' };
+      const welcomeEmail = emailConfigured() && !email.endsWith('@demo.local');
+      if (welcomeEmail) sendWelcomeEmail(user); // fire and forget: never blocks sign-up
+      return { user: publicUser(user), token: 'local', welcomeEmail };
     },
 
     async login({ email, password }) {

@@ -2,6 +2,7 @@
 #   Frontend  http://localhost:5173
 #   API       http://localhost:8000/docs
 #   Renderer  http://localhost:8080/health
+#   Inbox     http://localhost:8025   (Mailpit: every welcome email lands here)
 services:
   renderer:
     build: ./renderer
@@ -22,10 +23,22 @@ services:
       PUBLIC_BASE_URL: http://localhost:8000
       CORS_ORIGINS: http://localhost:5173
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please-32+chars}
+      # Welcome emails go to the local Mailpit inbox (nothing leaves your laptop)
+      EMAIL_MODE: smtp
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_TLS: "false"
+      SITE_URL: http://localhost:5173/
     volumes:
       - pfdata:/data
     depends_on:
       - renderer
+      - mailpit
+
+  # A fake mail server with a web inbox, so you can see the emails the API sends
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports: ["8025:8025", "1025:1025"]
 
   web:
     image: nginx:1.27-alpine

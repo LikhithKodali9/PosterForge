@@ -78,6 +78,19 @@ data "aws_iam_policy_document" "api" {
     actions   = ["lambda:InvokeFunction"]
     resources = [aws_lambda_function.renderer.arn]
   }
+  # Welcome emails through Amazon SES (only used when var.sender_email is set)
+  statement {
+    actions   = ["ses:SendEmail", "ses:SendRawEmail"]
+    resources = ["*"]
+  }
+}
+
+# Amazon SES: AWS emails a confirmation link to this address before it can send.
+# New SES accounts are in the "sandbox": they can only send TO verified addresses
+# until you request production access in the SES console.
+resource "aws_ses_email_identity" "sender" {
+  count = var.sender_email == "" ? 0 : 1
+  email = var.sender_email
 }
 
 resource "aws_iam_role_policy" "api" {
@@ -107,6 +120,9 @@ resource "aws_lambda_function" "api" {
       RENDERER_FUNCTION = aws_lambda_function.renderer.function_name
       JWT_SECRET        = random_password.jwt.result
       CORS_ORIGINS      = "https://${aws_cloudfront_distribution.cdn.domain_name}"
+      EMAIL_MODE        = var.sender_email == "" ? "console" : "ses"
+      EMAIL_FROM        = var.sender_email
+      SITE_URL          = "https://${aws_cloudfront_distribution.cdn.domain_name}/"
     }
   }
 }

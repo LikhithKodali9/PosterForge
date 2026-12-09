@@ -33,6 +33,7 @@
 | 📤 **Export** | PNG (1× and 2×), JPG, **PDF (hand-written PDF generator, no libraries)**, JSON, plus server-side PNG rendered by the Java service. |
 | 🌍 **Gallery** | Publish posters, search, filter by tag, sort by popular/newest, like, and **remix** someone else's design. |
 | 🔐 **Accounts** | Sign up / log in with JWT auth and PBKDF2 password hashing. |
+| 📬 **Welcome emails** | New users get a styled welcome email: Amazon SES on AWS, any SMTP server (Mailpit inbox in Docker), or EmailJS on the static demo. Sent as a background task so sign-up stays fast. See [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md). |
 | 🌓 **Polished UI/UX** | Design tokens, dark & light themes, responsive down to phones, skeleton loaders, empty & error states, toasts, keyboard shortcuts, reduced-motion support. |
 | 📲 **Installable app (PWA)** | Install it on your phone or laptop from the browser ("Install app" button). It opens in its own window, has a home-screen icon and works offline (service worker). |
 | 📴 **Works with no server** | "Demo mode" stores everything in `localStorage`, so the same frontend runs on GitHub Pages. |
@@ -159,6 +160,9 @@ Open the live site, then:
 - **iPhone / iPad (Safari):** tap **Share → Add to Home Screen**.
 
 How it works: `frontend/manifest.json` describes the app (name, icons, colours), `frontend/sw.js` caches the files so it works offline, and `frontend/js/pwa.js` shows the install button. Change `CACHE_NAME` in `sw.js` whenever you update the site.
+
+## 📬 Welcome emails
+The live demo can't send email on its own (GitHub Pages has no server). Add a free EmailJS account and paste 3 IDs into `frontend/js/config.js`, and every new sign-up gets a welcome email. With Docker, open http://localhost:8025 to see the emails in Mailpit. On AWS, set `sender_email` and Amazon SES sends them. Full steps: [docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md).
 
 ## ⌨️ Keyboard shortcuts
 `Ctrl+Z` undo · `Ctrl+Shift+Z` redo · `Ctrl+S` save · `Ctrl+D` duplicate · `Ctrl+C / Ctrl+V` copy/paste layer · `Del` delete · arrows nudge (`Shift` = 10px) · `Enter` edit text · `[` `]` reorder · `T / R / O` add text/rect/circle · hold `Shift` keep ratio / snap rotation · hold `Alt` disable snapping · `?` all shortcuts.

@@ -14,6 +14,16 @@
  */
 window.PF_CONFIG = {
   apiBase: '',
+
+  // Welcome email in DEMO mode (GitHub Pages has no server to send mail).
+  // Uses EmailJS (free plan: 200 emails/month). Fill in the 3 values from
+  // your EmailJS dashboard - see docs/EMAIL_SETUP.md. Leave empty to turn off.
+  // (In server mode the Python backend sends the email instead.)
+  emailjs: {
+    publicKey: '',   // Account -> General -> Public Key
+    serviceId: '',   // Email Services -> your service -> Service ID
+    templateId: '',  // Email Templates -> your template -> Template ID
+  },
 };
 
 (function () {

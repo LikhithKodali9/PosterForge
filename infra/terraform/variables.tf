@@ -21,3 +21,9 @@ variable "renderer_jar_path" {
   type        = string
   default     = "../../renderer/target/posterforge-renderer.jar"
 }
+
+variable "sender_email" {
+  description = "Email address welcome emails are sent from (Amazon SES verifies it: click the link AWS mails you). Leave empty to only log emails."
+  type        = string
+  default     = ""
+}

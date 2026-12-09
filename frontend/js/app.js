@@ -96,6 +96,9 @@
               state.user = r.user;
               renderAuthArea();
               ui.toast(`Hi ${r.user.name.split(' ')[0]}! 👋`, 'success');
+              if (mode === 'signup' && r.welcomeEmail) {
+                setTimeout(() => ui.toast(`Welcome email on its way to ${r.user.email}. Check your inbox (and spam).`, 'info', 5000), 900);
+              }
               close(r.user);
             } catch (ex) {
               err.textContent = ex.message;
