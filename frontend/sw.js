@@ -3,15 +3,15 @@
  *
  * Strategy:
  *  - App files (HTML/CSS/JS/icons) are pre-cached on install.
- *  - Requests to this site: serve from cache instantly, update the cache in
- *    the background ("stale-while-revalidate").
- *  - Google Fonts are cached after the first visit.
+ *  - Requests to this site: "network first". Online you always get the newest
+ *    version (so updates show up right away); offline the cached copy is used.
+ *  - Google Fonts: "cache first" (they never change).
  *  - API calls (/api, /ws, other servers) always go to the network.
  *
  * IMPORTANT: change CACHE_NAME whenever you change app files, so users get
  * the new version.
  */
-const CACHE_NAME = 'posterforge-v1';
+const CACHE_NAME = 'posterforge-v2';
 const APP_FILES = [
   './', './index.html', './manifest.json',
   './css/tokens.css', './css/base.css', './css/pages.css', './css/editor.css',
@@ -45,14 +45,22 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: sameSite });
-      const network = fetch(req)
-        .then((res) => {
-          if (res.ok || res.type === 'opaque') cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
+      if (isFont) {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok || res.type === 'opaque') cache.put(req, res.clone());
+        return res;
+      }
+      try {
+        const res = await fetch(req.url, { cache: 'no-cache' }); // ask the server if the file changed
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (err) {
+        const hit = await cache.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        throw err;
+      }
     }),
   );
 });

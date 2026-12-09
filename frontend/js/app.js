@@ -136,15 +136,17 @@
     window.scrollTo(0, 0);
 
     try {
+      // `await` matters: without it, errors from async pages skip this try/catch
+      // and the page would be stuck on its loading spinner.
       if (!parts.length) return renderLanding();
-      if (parts[0] === 'gallery') return renderGallery(params);
-      if (parts[0] === 'posters') return renderDashboard();
-      if (parts[0] === 'new') return createPoster(params.get('t'), params.get('size'));
-      if (parts[0] === 'edit' && parts[1]) return openEditor(parts[1]);
-      if (parts[0] === 'p' && parts[1]) return renderPosterPage(parts[1]);
+      if (parts[0] === 'gallery') return await renderGallery(params);
+      if (parts[0] === 'posters') return await renderDashboard();
+      if (parts[0] === 'new') return await createPoster(params.get('t'), params.get('size'));
+      if (parts[0] === 'edit' && parts[1]) return await openEditor(parts[1]);
+      if (parts[0] === 'p' && parts[1]) return await renderPosterPage(parts[1]);
       renderError('Page not found', "We couldn't find that page.", 404);
     } catch (err) {
-      renderError('Something went wrong', err.message, err.status);
+      renderError(err.status === 404 ? 'Not found' : 'Something went wrong', err.message, err.status);
     }
   }
 

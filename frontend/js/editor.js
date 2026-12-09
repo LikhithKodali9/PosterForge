@@ -46,6 +46,7 @@
       this.bound = []; // listeners to remove on destroy
 
       this.mountDom();
+      this.refreshTextBoxes(); // text heights depend on fonts, so measure them now
       this.fitZoom();
       this.renderPanels();
       this.bindEvents();
@@ -132,7 +133,7 @@
       this.on(window, 'beforeunload', (e) => { if (this.dirty) { this.save(); e.preventDefault(); e.returnValue = ''; } });
 
       // Redraw when images or web fonts finish loading.
-      this.imgListener = () => { this.refreshTextBoxes(); this.scheduleRender(); };
+      this.imgListener = () => { this.refreshTextBoxes(); this.syncPositionInputs(); this.scheduleRender(); };
       render.onImageLoad(this.imgListener);
       if (document.fonts) this.on(document.fonts, 'loadingdone', this.imgListener);
 
@@ -209,6 +210,7 @@
     /** Replace the whole document (undo/redo, template, live update). */
     applyDoc(doc) {
       this.doc = doc;
+      this.refreshTextBoxes();
       if (this.selectedId && !model.findLayer(doc, this.selectedId)) this.selectedId = null;
       this.updateUndoButtons();
       this.renderPanels();
@@ -860,6 +862,7 @@
     syncPositionInputs() {
       const l = this.selected; if (!l) return;
       ['x', 'y', 'w', 'h', 'rotation'].forEach((p) => {
+        if (p === 'h' && l.type === 'text') { const hInput = $('.panel-right input[disabled]', this.el); if (hInput) hInput.value = round(l.h); }
         const input = $(`.panel-right [data-bind="${p}"]`, this.el);
         if (input && document.activeElement !== input) input.value = round(l[p]);
       });

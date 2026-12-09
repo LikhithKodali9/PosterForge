@@ -137,8 +137,9 @@ button.swatch:hover { transform: scale(1.18); }
 @media (max-width: 1180px) { .editor-body { grid-template-columns: 70px 220px 1fr 260px; } .save-status { display: none; } }
 @media (max-width: 900px) {
   .editor { grid-template-rows: 56px 1fr auto; }
-  .editor-top { grid-template-columns: 1fr auto; }
-  .et-center { display: none; }
+  .editor-top { grid-template-columns: 1fr auto auto; gap: 4px; padding: 0 6px; }
+  /* Keep undo/redo on phones; hide zoom controls (pinch the page instead). */
+  .et-center [data-action^='zoom'], .et-center .zoom-label, .et-center .sep, .et-center [data-action='shortcuts'] { display: none; }
   .live-pill .live-text, .peers, [data-mode-badge] { display: none; }
   .editor-body { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; }
   .stage { grid-row: 1; padding: 20px; }
